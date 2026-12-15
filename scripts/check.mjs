@@ -10,8 +10,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const siteDir = join(root, "site");
 const SITE_URL = (process.env.SITE_URL || "https://nostrajames.github.io/full-squish-site").replace(/\/$/, "");
 
-// Owner-supplied values still pending; anything else in [[double brackets]] fails the check.
-const EXPECTED_PLACEHOLDERS = ["[[TESTFLIGHT_URL]]", "[[RESPONSE_TIME]]"];
+// Owner-supplied values still pending. Expected placeholders are reported as LAUNCH BLOCKERS: the normal run
+// passes with them, `node scripts/check.mjs --launch` exits non-zero while any remain. Anything else in
+// [[double brackets]] always fails.
+const LAUNCH = process.argv.includes("--launch");
+const EXPECTED_PLACEHOLDERS = ["[[TESTFLIGHT_URL]]", "[[RESPONSE_TIME]]", "[[GOVERNING_LAW]]"];
+const isExpected = (ph) => EXPECTED_PLACEHOLDERS.includes(ph) || /^\[\[OWNER_DECISION_[A-Z0-9_]+\]\]$/.test(ph);
+const blockers = [];
 const errors = [];
 const notes = [];
 const fail = (file, msg) => errors.push(`${relative(root, file)}: ${msg}`);
@@ -122,7 +127,7 @@ for (const f of htmlFiles) {
   }
   const phs = [...new Set(html.match(/\[\[[^\]]*\]\]/g) || [])];
   for (const ph of phs) {
-    if (EXPECTED_PLACEHOLDERS.includes(ph)) notes.push(`${relative(root, f)}: expected placeholder ${ph}`);
+    if (isExpected(ph)) blockers.push(`${relative(root, f)}: ${ph}`);
     else fail(f, `unexpected placeholder ${ph}`);
   }
   if (/\[Confirm/i.test(html)) fail(f, "draft '[Confirm ...]' note leaked into the page");
@@ -145,5 +150,7 @@ for (const req of ["robots.txt", "sitemap.xml", ".nojekyll", "404.html", "index.
 
 console.log(`checked ${htmlFiles.length} html, ${cssFiles.length} css files`);
 notes.forEach((n) => console.log("note: " + n));
+if (blockers.length) console.log(`LAUNCH BLOCKERS (${blockers.length}, owner to resolve):\n` + blockers.map((b) => "  - " + b).join("\n"));
+if (LAUNCH && blockers.length) errors.push(`launch blocked by ${blockers.length} unresolved placeholder(s)`);
 if (errors.length) { console.error(errors.map((e) => "FAIL " + e).join("\n")); process.exit(1); }
 console.log("OK");

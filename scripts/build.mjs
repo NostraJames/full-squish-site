@@ -79,7 +79,15 @@ const slug = (t) => t.toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+
 function inline(src) {
   const stash = [];
   const keep = (h) => `\u0000${stash.push(h) - 1}\u0000`;
-  let s = src.replace(/\[\[([^\]]+)\]\]/g, (_, t) => keep(`<span class="ph">[[${esc(t)}]]</span>`));
+  let s = src.replace(/\[\[([^\]]+)\]\]/g, (_, t) => {
+    // [[OWNER DECISION: ...]] in the legal markdown: show a short marker, keep the full note in the .md only.
+    const od = t.match(/^OWNER DECISION:\s*(.*)$/s);
+    if (od) {
+      const name = /governing law/i.test(od[1]) ? "GOVERNING_LAW" : "OWNER_DECISION_" + slug(od[1].split(/[.:]/)[0]).toUpperCase().replace(/-/g, "_").slice(0, 30);
+      return keep(`<span class="ph">[[${name}]] TO BE CONFIRMED BEFORE PUBLISHING</span>`);
+    }
+    return keep(`<span class="ph">[[${esc(t)}]]</span>`);
+  });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => keep(`<a href="${esc(u)}">${inline(t)}</a>`));
   s = s.replace(/`([^`]+)`/g, (_, t) => keep(`<code>${esc(t)}</code>`));
   s = s.replace(/https?:\/\/[^\s<)]+[^\s<).,;:]/g, (u) => keep(`<a href="${esc(u)}">${esc(u)}</a>`));

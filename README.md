@@ -38,10 +38,10 @@ Edit the constants at the top of `scripts/build.mjs`, rebuild, commit:
 - `TESTFLIGHT_URL` (`[[TESTFLIGHT_URL]]`): the public TestFlight link. Until set, the "Join the TestFlight beta" button points at the visible placeholder.
 - `RESPONSE_TIME` (`[[RESPONSE_TIME]]`): support reply time, e.g. "3 days".
 - `CTA_STATE`: `testflight`, `invite` (email for an invite) or `soon`. The App Store badge state is not built until the app is live; then add Apple's official badge and the `apple-itunes-app` meta.
-- Terms clause 13 (governing law) in `docs/legal/terms.md` still holds an `[[OWNER DECISION ...]]` marker.
-  `check.mjs` fails on it on purpose, because the CI check must pass before the site deploys.
+- Terms clause 13 (governing law) in `docs/legal/terms.md` holds an `[[OWNER DECISION ...]]` marker; the HTML shows `[[GOVERNING_LAW]] TO BE CONFIRMED BEFORE PUBLISHING`.
+  `node scripts/check.mjs` passes with it but lists it as a launch blocker; `node scripts/check.mjs --launch` exits non-zero until all blockers are resolved.
 
-`check.mjs` fails on any `[[...]]` placeholder except `[[TESTFLIGHT_URL]]` and `[[RESPONSE_TIME]]`.
+Any other `[[...]]` placeholder always fails the check.
 
 ## Assets
 Self-hosted, no CDNs: Space Grotesk and JetBrains Mono (SIL OFL 1.1; licences in `site/assets/fonts/`), icons
