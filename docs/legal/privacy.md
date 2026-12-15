@@ -1,12 +1,8 @@
 <!--
-DRAFT. Drafting aid, not legal advice. Have a lawyer review before relying on it.
-
-Developer checks before publishing (delete this comment when done):
-1. Confirm the exact list of what Wrench can send (section 4) against the code.
-2. Confirm the in-app labels used for export, reset and delete-key.
-3. Confirm the Keychain item does not sync to iCloud Keychain (or change the sentence in section 2).
-4. Confirm no crash reporter or SDK is bundled.
-5. Check Anthropic's retention page is still accurate (link in section 4).
+DRAFT. Reviewed against the app code (branch feat/142-legal-gaps) on 2026-12-15: see docs/APP-GATES-REVIEW.md.
+Open before publishing: (1) the app still needs the fixes listed in APP-GATES-REVIEW.md "Still change before App Review"
+(consent copy should mention the psi/bar unit); (2) Anthropic's retention page must still be accurate (link in section 4);
+(3) lawyer review.
 -->
 
 # Privacy Policy
@@ -32,9 +28,9 @@ Full Squish is a mountain bike suspension tuning app made by **James Teeling**, 
 - **Garage and tunes:** bikes, forks and shocks, saved tunes (click settings, sag, air pressure, coil spring rate), and rides.
 - **Rider profile:** your name (if you enter one), weight, and your unit choices (psi/bar, lb/kg, mi/km).
 - **App settings.**
-- **Your Anthropic API key (if you add one):** stored in the iOS secure keychain on your device. It never leaves your device except as the credential for requests you make to Anthropic (section 4).
+- **Your Anthropic API key (if you add one):** stored in the iOS secure keychain on your device. It is kept on this device only (it does not sync to iCloud Keychain) and leaves it only as the credential for requests you make to Anthropic (section 4).
 
-All of this stays on the device. If you back up your device (for example with iCloud Backup), your backup may include this data, and Apple's terms and privacy policy cover that backup.
+All of this stays on the device. If you back up your device (for example with iCloud Backup), your backup may include your garage and settings, and Apple's terms and privacy policy cover that backup. The key is stored so that it cannot be moved to another device, and it is not part of your exported data.
 
 ## 3. Things I do not do
 
@@ -48,9 +44,20 @@ Wrench is an optional chat coach. It works only if **you** add **your own Anthro
 
 **How it works.** When you send a message, the app sends it **directly from your device to Anthropic's API**, using your key, under **your own Anthropic account**. The request does not pass through me. I never see your key or your chats. Anthropic bills usage to your account, and Anthropic's own terms and policies apply to you as their customer.
 
-**What may be sent.** Only when you use Wrench: the message you type, and, depending on your Wrench settings, context from the app such as your bike and its fork/shock, the tune you have open, notes from recent rides, and your weight and units. [Confirm list against the code.] Anything you type is sent, so please do not type sensitive personal information.
+**What is sent.** Only when you use Wrench, and only after you allow it, each message includes:
 
-**Your permission.** The app asks for your explicit permission before the first message is sent to Anthropic. You can say no, and the rest of the app works without Wrench.
+- your question and the chat so far;
+- the **bike** (if "Include my bike and tune" is on): make, model, year and frame type (not the nickname you gave it);
+- its **fork and shock**: make, model, travel or stroke, eye-to-eye length, offset, whether air or coil, and the part's adjustment limits (click ranges, maximum spacers or tokens);
+- your **active tune**: its name and its settings (clicks, air pressure, spacers or tokens, or coil spring rate and preload);
+- up to your **4 most recent rides** (if "Include recent rides" is on): trail name, location text, mood and the note you wrote;
+- whether you show air pressure in psi or bar, because answers are written in that unit.
+
+It does **not** send your name, weight, email address, your other tunes, or your weight and distance units. Tune names, ride notes, trail names and location text are **free text you wrote**, so they may contain personal information (for example a place near your home). Please keep personal details out of them if you use Wrench. You can switch the bike and ride context off in Settings; Wrench then gets only your question and the chat.
+
+The chat itself is not saved by the app: it is kept in memory and is gone when you close Wrench or the app.
+
+**Your permission.** The app shows a screen listing the above and asks for your explicit permission before the first message is sent to Anthropic. Saving a key does not send anything. You can say "Not now", and the rest of the app works without Wrench.
 
 **What Anthropic does with it.** This is Anthropic's practice, not mine, and it can change. At the time of writing (December 2026), Anthropic's published information says that for its API it deletes inputs and outputs from its backend within 30 days, with exceptions (for example content flagged for policy violations, and legal requirements), and its commercial terms say it does not train its models on customer content from its services. Read Anthropic's current documents for the details:
 
@@ -62,11 +69,11 @@ Wrench is an optional chat coach. It works only if **you** add **your own Anthro
 
 ## 5. Your control
 
-- **Export:** the app can export your data as a JSON file you save wherever you choose.
-- **Reset:** "Reset all data" deletes everything the app stores on the device.
-- **Delete your key:** remove your API key in the Wrench settings at any time. That ends Wrench's access (and revoking the key in your Anthropic account stops it for good).
-- **Withdraw permission:** turn Wrench off or delete the key. Messages already sent to Anthropic are governed by Anthropic's retention (section 4); I cannot delete them for you, but you can contact Anthropic.
-- **Delete the app:** removes its data from the device (and the key from the keychain). Backups you made are separate.
+- **Export:** Settings > Data > Export data creates a JSON file you save wherever you choose. It does not contain your key.
+- **Reset:** Settings > Data > Reset all data deletes your bikes, tunes, rides and profile, your saved key, your Wrench permission, and any cached export file.
+- **Delete your key:** Settings > Coach > Remove key. That also withdraws your Wrench permission, so adding a key later asks again. Revoke the key in your Anthropic account to stop it working anywhere.
+- **Withdraw permission:** turn off "Allow Wrench to send messages" in Settings > Wrench (AI coach), or remove the key. Sending stops immediately. Messages already sent to Anthropic are governed by Anthropic's retention (section 4); I cannot delete them for you, but you can contact Anthropic.
+- **Delete the app:** removes its data from the device. Backups you made are separate. Remove your key first if you want it gone from the device keychain.
 
 Because I hold none of your data, I have nothing to delete, correct or hand over on request. Your controls above do that directly.
 

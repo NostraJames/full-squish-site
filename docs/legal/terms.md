@@ -1,5 +1,5 @@
 <!--
-DRAFT. Drafting aid, not legal advice. Have a lawyer review before relying on it.
+DRAFT. Reviewed against the app code on 2026-12-15 (docs/APP-GATES-REVIEW.md). Drafting aid, not legal advice. Have a lawyer review before relying on it.
 Owner decision needed: governing law / courts (clause 13). Leave the marker until chosen.
 Assumes Apple's standard EULA is used in App Store Connect (clause 2).
 -->
@@ -49,7 +49,7 @@ Do not copy, resell or reverse engineer the app except where the law allows, do 
 
 ## 9. Open source and fonts
 
-The app and site include open-source software and fonts under their own licences, listed in the app's Licences screen and on the Licences page.
+The app and site include open-source software and fonts under their own licences, listed in the app's Open-source licences screen (Settings > About & legal > About).
 
 ## 10. No warranty
 
