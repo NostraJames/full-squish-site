@@ -30,10 +30,10 @@ const pages = [
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-// 404.html can be served from any depth, so it uses the site's base path (e.g. "/full-squish-site/" on a
-// GitHub project page, "/" on a custom domain). Other pages use relative paths so previews work anywhere.
-const basePath = new URL(SITE_URL).pathname.replace(/\/?$/, "/");
-const prefixFor = (p) => (p.out === "404.html" ? basePath : "../".repeat(p.out.split("/").length - 1));
+// All links and assets are relative, computed from page depth. 404.html is the exception in mechanism only:
+// GitHub Pages serves it at any depth, so it declares <base href> with the full site URL and then uses the
+// same relative paths as the home page (no root-absolute paths anywhere).
+const prefixFor = (p) => "../".repeat(p.out.split("/").length - 1);
 
 function layout(p, body) {
   const pre = prefixFor(p);
@@ -47,7 +47,7 @@ function layout(p, body) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">${p.out === "404.html" ? `\n  <base href="${SITE_URL}/">` : ""}
   <title>${esc(p.title)}</title>
   <meta name="description" content="${esc(p.desc)}">
   <meta name="theme-color" content="#F5EFE2">
@@ -90,7 +90,7 @@ ${body.trimEnd().replaceAll("{{ROOT}}", pre)}
   <footer class="site-footer">
     <div class="wrap">
       <div>
-        <p><strong>Full Squish</strong> &middot; &copy; <span class="ph">[[DEVELOPER_NAME]]</span></p>
+        <p><strong>Full Squish</strong> &middot; &copy; James Teeling</p>
         <p class="promise">No accounts &middot; No analytics &middot; No ads &middot; No tracking</p>
       </div>
       <nav aria-label="Footer">

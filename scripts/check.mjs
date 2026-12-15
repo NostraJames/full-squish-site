@@ -9,7 +9,6 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const siteDir = join(root, "site");
 const SITE_URL = (process.env.SITE_URL || "https://nostrajames.github.io/full-squish-site").replace(/\/$/, "");
-const basePath = new URL(SITE_URL).pathname.replace(/\/?$/, "/");
 
 const errors = [];
 const notes = [];
@@ -45,15 +44,14 @@ function idsOf(file) {
   return idCache.get(file);
 }
 
+let baseHref = false; // set per page when it declares <base href="SITE_URL/">
 function resolveInternal(fromFile, url) {
   let [pathPart, hash] = url.split("#");
   pathPart = pathPart.split("?")[0];
   let target;
   if (pathPart === "") target = fromFile;
-  else if (pathPart.startsWith("/")) {
-    const p = pathPart.startsWith(basePath) ? pathPart.slice(basePath.length) : pathPart.slice(1);
-    target = join(siteDir, p);
-  } else target = resolve(dirname(fromFile), pathPart);
+  else if (baseHref && !pathPart.startsWith("/")) target = resolve(siteDir, pathPart); // <base href> = site root
+  else target = resolve(dirname(fromFile), pathPart);
   if (!target.startsWith(siteDir)) return { missing: true, target };
   if (existsSync(target) && statSync(target).isDirectory()) target = join(target, "index.html");
   return { missing: !existsSync(target), target, hash };
@@ -61,6 +59,12 @@ function resolveInternal(fromFile, url) {
 
 for (const f of htmlFiles) {
   const html = readFileSync(f, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const base = html.match(/<base\b[^>]*>/i);
+  baseHref = false;
+  if (base) {
+    if (attrs(base[0]).href !== SITE_URL + "/") fail(f, `<base href> must be ${SITE_URL}/`);
+    else baseHref = true;
+  }
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1].trim();
   if (!title) fail(f, "missing <title>");
   const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => attrs(m[0]));
@@ -102,6 +106,7 @@ for (const f of htmlFiles) {
   refs.push(...loaders);
   for (const u of new Set(refs)) {
     if (isSkippable(u) && !u.startsWith("#")) continue;
+    if (/^\/(?!\/)/.test(u.trim())) { fail(f, `root-absolute link breaks under the project path: ${u}`); continue; }
     if (isExternal(u)) continue; // plain <a> to another site is navigation, not a load
     const r = resolveInternal(f, u);
     if (r.missing) { fail(f, `broken internal link: ${u}`); continue; }
@@ -115,6 +120,7 @@ for (const f of cssFiles) {
   for (const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)|@import\s+(?:url\()?["']([^"']+)["']/gi)) {
     const u = m[1] || m[2];
     if (isExternal(u)) fail(f, `third-party resource in CSS: ${u}`);
+    else if (/^\/(?!\/)/.test(u)) fail(f, `root-absolute url() in CSS: ${u}`);
     else if (!/^data:/i.test(u) && resolveInternal(f, u).missing) fail(f, `broken CSS url(): ${u}`);
   }
 }
