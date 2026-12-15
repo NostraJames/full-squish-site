@@ -155,3 +155,6 @@
 .footer__legal p { margin: 0 0 var(--s-2); }
 @media (min-width: 480px) { .footer__cols { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 768px) { .footer__cols { grid-template-columns: 2fr 1fr 1fr; } }
+
+/* Non-link status label (e.g. "TestFlight beta coming soon") */
+.pill { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--s-6); border-radius: var(--r-pill); font: 700 1.0625rem var(--font-display); border: var(--bw) dashed var(--ink); background: var(--bg-2); color: var(--ink-2); }

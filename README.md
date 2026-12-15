@@ -33,15 +33,12 @@ node scripts/check.mjs    # titles, descriptions, alt text, broken/root-absolute
 Both use only Node built-ins (no npm install). `SITE_URL` defaults to
 `https://nostrajames.github.io/full-squish-site` (a GitHub Pages project site, so every link is relative).
 
-## Owner to-do (placeholders)
+## Owner to-do
 Edit the constants at the top of `scripts/build.mjs`, rebuild, commit:
-- `TESTFLIGHT_URL` (`[[TESTFLIGHT_URL]]`): the public TestFlight link. Until set, the "Join the TestFlight beta" button points at the visible placeholder.
-- `RESPONSE_TIME` (`[[RESPONSE_TIME]]`): support reply time, e.g. "3 days".
-- `CTA_STATE`: `testflight`, `invite` (email for an invite) or `soon`. The App Store badge state is not built until the app is live; then add Apple's official badge and the `apple-itunes-app` meta.
-- Terms clause 13 (governing law) in `docs/legal/terms.md` holds an `[[OWNER DECISION ...]]` marker; the HTML shows `[[GOVERNING_LAW]] TO BE CONFIRMED BEFORE PUBLISHING`.
-  `node scripts/check.mjs` passes with it but lists it as a launch blocker; `node scripts/check.mjs --launch` exits non-zero until all blockers are resolved.
+- `TESTFLIGHT_URL` + `CTA_STATE`: no TestFlight link yet, so the landing page shows the plain text "TestFlight beta coming soon". When the public link exists, set `TESTFLIGHT_URL` and `CTA_STATE = "testflight"` (other states: `invite`, `soon`). The App Store badge state is not built until the app is live; then add Apple's official badge and the `apple-itunes-app` meta.
+- Support reply time ("we aim to reply within 24 hours") and governing law (United States and the developer's state, no state named) are decided; the text lives in `build.mjs` and `docs/legal/terms.md`.
 
-Any other `[[...]]` placeholder always fails the check.
+`node scripts/check.mjs` fails on any `[[...]]` placeholder; `--launch` additionally fails while any *expected* owner placeholder remains (none at the moment).
 
 ## Assets
 Self-hosted, no CDNs: Space Grotesk and JetBrains Mono (SIL OFL 1.1; licences in `site/assets/fonts/`), icons

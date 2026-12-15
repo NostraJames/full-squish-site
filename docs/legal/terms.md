@@ -1,6 +1,6 @@
 <!--
 DRAFT. Reviewed against the app code on 2026-12-15 (docs/APP-GATES-REVIEW.md). Drafting aid, not legal advice. Have a lawyer review before relying on it.
-Owner decision needed: governing law / courts (clause 13). Leave the marker until chosen.
+Governing law decided by the owner (clause 13): United States and the developer's state, no state named.
 Assumes Apple's standard EULA is used in App Store Connect (clause 2).
 -->
 
@@ -67,7 +67,7 @@ I may update the app and these terms. The date above shows when. Continuing to u
 
 ## 13. Governing law
 
-[[OWNER DECISION: governing law and courts. Choose the country or state whose law governs, and whether disputes go to its courts. Mandatory consumer rights where you live still apply.]]
+These Terms are governed by the laws of the United States and of the state in which the developer lives, without regard to conflict-of-law rules; disputes go to the courts there. Consumer rights that cannot be waived where you live still apply.
 
 ## 14. Contact
 

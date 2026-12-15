@@ -16,35 +16,42 @@ const EMAIL = "mtb.fullsquish@gmail.com";
 
 // ---- Owner-editable values -------------------------------------------------------------------
 const LAST_UPDATED = "15 December 2026";
-const TESTFLIGHT_URL = "[[TESTFLIGHT_URL]]"; // replace with the public TestFlight link when it exists
-const RESPONSE_TIME = "[[RESPONSE_TIME]]";   // e.g. "3 days"
-// Get-started state: "testflight" (public link), "invite" (email for an invite) or "soon" (no build yet).
-// The App Store state is deliberately not built until the app is live.
-const CTA_STATE = "testflight";
+const TESTFLIGHT_URL = ""; // set to the public TestFlight link, then set CTA_STATE = "testflight"
+// Get-started state: "testflight-soon" (no link yet: plain text), "testflight" (public link), "invite"
+// (email for an invite) or "soon" (no build yet). The App Store state is deliberately not built until the app is live.
+const CTA_STATE = "testflight-soon";
 // ----------------------------------------------------------------------------------------------
 
 const ctaBlocks = {
+  "testflight-soon": {
+    hero: `<span class="pill">TestFlight beta coming soon</span>`,
+    html: `            <h3>Get the beta</h3>
+            <p><span class="pill">TestFlight beta coming soon</span></p>
+            <p>You will need an iPhone and the TestFlight app from Apple. Beta builds may have rough edges, and tunes you save are on that phone only.</p>
+            <p class="small muted">App Store: coming later.</p>`,
+  },
   testflight: {
-    hero: "Get it on TestFlight",
+    hero: `<a class="btn" href="${TESTFLIGHT_URL}">Join the TestFlight beta →</a>`,
     html: `            <h3>Get the beta</h3>
             <p><a class="btn" href="${TESTFLIGHT_URL}">Join the TestFlight beta →</a></p>
             <p>You need an iPhone and the TestFlight app from Apple. Beta builds may have rough edges, and tunes you save are on that phone only.</p>
             <p class="small muted">App Store: coming later.</p>`,
   },
   invite: {
-    hero: "Ask for a beta invite",
+    hero: `<a class="btn btn--muted" href="mailto:${EMAIL}?subject=Full%20Squish%20beta">Ask for a beta invite →</a>`,
     html: `            <h3>Get the beta</h3>
             <p><a class="btn btn--muted" href="mailto:${EMAIL}?subject=Full%20Squish%20beta">Ask for a beta invite →</a></p>
             <p>Send the email you use for your Apple ID and we will add you. We use it only to send the invite.</p>`,
   },
   soon: {
-    hero: "Get notified",
+    hero: `<span class="pill">Coming to iPhone</span>`,
     html: `            <h3>Coming to iPhone</h3>
             <p><a class="btn btn--secondary" href="mailto:${EMAIL}?subject=Full%20Squish%20news">Tell me when it's out</a></p>
             <p>No sign-up form here, because we do not run a mailing list. Email <a href="mailto:${EMAIL}">${EMAIL}</a> if you want a nudge.</p>`,
   },
 };
 if (!ctaBlocks[CTA_STATE]) throw new Error(`unknown CTA_STATE ${CTA_STATE}`);
+if (CTA_STATE === "testflight" && !TESTFLIGHT_URL) throw new Error("CTA_STATE testflight needs TESTFLIGHT_URL");
 
 const pages = [
   { out: "index.html", path: "/", nav: "",
@@ -173,7 +180,7 @@ function supportPage() {
     if (b.t === "h" && b.level === 2) {
       close();
       if (!faq) {
-        out.push(`<div class="card emailcard"><p class="eyebrow">Email support</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p><p class="small muted" style="margin:0">We reply within ${RESPONSE_TIME}.</p></div>`);
+        out.push(`<div class="card emailcard"><p class="eyebrow">Email support</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p><p class="small muted" style="margin:0">We aim to reply within 24 hours. No guarantee.</p></div>`);
         out.push('<div class="faq" style="margin-inline:0">'); faq = true;
       }
       if (b.text === "Contact") { out.push("</div>"); faq = false; out.push(blockHtml(b)); continue; }
