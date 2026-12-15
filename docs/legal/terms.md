@@ -67,7 +67,7 @@ I may update the app and these terms. The date above shows when. Continuing to u
 
 ## 13. Governing law
 
-These Terms are governed by the laws of the United States and of the state in which the developer lives, without regard to conflict-of-law rules; disputes go to the courts there. Consumer rights that cannot be waived where you live still apply.
+These Terms are governed by the laws of the State of Texas and applicable United States federal law, without regard to conflict-of-law rules; disputes go to the state or federal courts located in Texas. Consumer rights that cannot be waived where you live still apply.
 
 ## 14. Contact
 
