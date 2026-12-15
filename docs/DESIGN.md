@@ -1,8 +1,18 @@
 # Full Squish website: design brief
 
 Status: design brief for the builder. Nothing here is implemented yet.
-Placeholders to leave literally in the HTML for the owner to fill: `[[SUPPORT_EMAIL]]`, `[[DEVELOPER_NAME]]`, `[[LAST_UPDATED]]`.
-Never commit the owner's personal email or name.
+Owner-supplied values (decided 2026-12-15), used directly in copy:
+- Support email: `mtb.fullsquish@gmail.com` (dedicated, public support address)
+- Developer / seller name: `James Teeling`
+- Site URL: `https://nostrajames.github.io/full-squish-site/` (GitHub Pages project site, no custom domain)
+Still placeholders for the owner: `[[LAST_UPDATED]]`, `[[TESTFLIGHT_URL]]`, `[[MIN_IOS]]`, `[[RESPONSE_TIME]]`.
+No other personal details (no personal email, address, phone) anywhere on the site.
+
+**URL rule (project site).** The site is served under `/full-squish-site/`, so root-relative links (`/privacy/`) would break.
+All internal links, images, CSS and fonts must be **relative**: from `/` use `privacy/`, `assets/img/...`; from `/privacy/` use `../`
+(e.g. `../assets/css/site.css`, `../support/`). Every page except `404.html` lives in a directory with `index.html`, so use a trailing slash
+for directory links. `404.html` is served at unpredictable depths on GitHub Pages, so it alone uses absolute URLs with the full site
+prefix `/full-squish-site/` for CSS, images and links. Where this brief writes `/privacy/` etc. it names the page, not the href.
 
 ## 1. Goals and audience
 
@@ -137,16 +147,16 @@ H2: **Quick answers.** Five `<details>` items (see 5.5 for markup), then "More o
 2. **Does it need an account or internet?** "No account, ever. Your data is on your phone. Only Wrench needs an internet connection." (owner to confirm offline.)
 3. **Where does the starting data come from?** "Forks and shocks come with travel and click ranges. About half also have a factory baseline taken from the manufacturer's published manual. Where there is none, we start you mid-range and say so."
 4. **Can I move my data?** "You can export everything as a JSON file, and Reset all data wipes the app. There is no cloud copy, so if you lose the phone without a backup of your own, the data goes with it." (Honesty; there is no iCloud sync claimed. Owner to confirm that iOS device backups are not excluded; say nothing about iCloud backup in copy.)
-5. **Is my fork or shock missing?** "Tell us at [[SUPPORT_EMAIL]] with the brand, model, year and travel. If you can, include a link to the manual page."
+5. **Is my fork or shock missing?** "Tell us at mtb.fullsquish@gmail.com with the brand, model, year and travel. If you can, include a link to the manual page."
 
 ### 3.9 Footer
 Ink background, cream text. Three columns on desktop, stacked on mobile.
 - Col 1: icon + `Full Squish.` + one line "Suspension tuning, kept on your phone."
 - Col 2 "Site": Home · How it works · Get the app · FAQ
 - Col 3 "Legal & help": **Support** · **Privacy** · **Terms** (`/support/`, `/privacy/`, `/terms/`)
-- Bottom row (mono, small): `© 2026 [[DEVELOPER_NAME]]` and a separate "Site last updated [[LAST_UPDATED]]". "Not affiliated with RockShox, Fox, Öhlins or any suspension maker. Brand names belong to their owners." (Needed: library lists manufacturer names and one capture shows a RockShox model.)
+- Bottom row (mono, small): `© 2026 James Teeling` and a separate "Site last updated [[LAST_UPDATED]]". "Not affiliated with RockShox, Fox, Öhlins or any suspension maker. Brand names belong to their owners." (Needed: library lists manufacturer names and one capture shows a RockShox model.)
 - "Apple, the Apple logo, App Store and TestFlight are trademarks of Apple Inc." in the same small line.
-- Contact: `[[SUPPORT_EMAIL]]` as a `mailto:` link (placeholder until filled; the builder should render it as plain text if the token is unreplaced, to avoid a broken `mailto:[[...]]`).
+- Contact: `mtb.fullsquish@gmail.com` as a `mailto:` link, with the address visible as text (not only behind an icon). It is a dedicated public address, so scraping is accepted. Seller line for Apple/legal consistency: "Full Squish is made by James Teeling." (no postal address or phone; if Apple or the legal pages require one, that is the legal workstream's call).
 
 ## 4. Get started / onboarding (`#get-started`)
 
@@ -158,9 +168,9 @@ One section, one active state at a time, chosen by the builder via a single `dat
 | State | When | Primary control | Supporting copy |
 |---|---|---|---|
 | `testflight` (default) | Public TestFlight link exists | Button **"Join the TestFlight beta"** -> `[[TESTFLIGHT_URL]]` | "Free to join. You need an iPhone on iOS [[MIN_IOS]] or later and the TestFlight app from Apple. Beta builds may have rough edges, and tunes you save are on that phone only." |
-| `testflight-invite` | TestFlight is invite-only | Button (secondary style, disabled-looking but a real link) **"Ask for a beta invite"** -> `mailto:[[SUPPORT_EMAIL]]?subject=Full%20Squish%20beta` | "Send us the email you use for your Apple ID and we will add you." (This does mean we receive an email; say so: "We use it only to send the invite." Owner to confirm.) |
+| `testflight-invite` | TestFlight is invite-only | Button (secondary style, disabled-looking but a real link) **"Ask for a beta invite"** -> `mailto:mtb.fullsquish@gmail.com?subject=Full%20Squish%20beta` | "Send us the email you use for your Apple ID and we will add you." (This does mean we receive an email; say so: "We use it only to send the invite." Owner to confirm.) |
 | `appstore` | Live on App Store | Official Apple **Download on the App Store** badge -> `[[APPSTORE_URL]]` (app id 6773829015 -> `https://apps.apple.com/app/id6773829015`, builder may use it once the app is live) | "iPhone. Requires iOS [[MIN_IOS]] or later." |
-| `soon` | No public build yet | Non-link **"Coming to iPhone"** pill plus a mailto: **"Tell me when it's out"** (no email form, no third-party list) | "No sign-up form here, because we do not run a mailing list. Email [[SUPPORT_EMAIL]] if you want a nudge." |
+| `soon` | No public build yet | Non-link **"Coming to iPhone"** pill plus a mailto: **"Tell me when it's out"** (no email form, no third-party list) | "No sign-up form here, because we do not run a mailing list. Email mtb.fullsquish@gmail.com if you want a nudge." |
 
 In `testflight` state, show the App Store badge placeholder muted below with caption "App Store: coming later" (see 4.4).
 Android/web: one muted line, "Android and web are possible later. No dates."
@@ -419,11 +429,11 @@ Builder: re-run a contrast check on final CSS (e.g. axe or a script) before laun
 - Image intrinsic sizes: 640-wide files are 640x1391; 1280-wide are 1280x2782. Set `width="640" height="1391"` on all `<img>`.
 - Provide `<meta name="theme-color" content="#F5EFE2">`.
 - Anchors: `#how`, `#features`, `#screens`, `#privacy`, `#wrench`, `#get-started`, `#faq`.
-- All internal links root-relative with trailing slash for directories (`/privacy/`); on GitHub Pages project sites that need a base path, the builder must decide (custom domain recommended, see open decisions).
+- All internal links, images, CSS and fonts relative (see the URL rule at the top); `privacy/`, `support/`, `terms/` from `/`.
 - No inline event handlers, no `<script>` at all.
 
 ### 6.2 `/support/` (design only; content mostly legal/support builder's)
-Pattern: H1 "Support", an email card (`[[SUPPORT_EMAIL]]`, "We reply within [[RESPONSE_TIME]]"), then the full FAQ (extend the 5 from the landing page with: how to export JSON; how to reset all data; how to add or remove your Wrench key; units; "my fork has no baseline"; "I lost my data"). Same `<details>` component. Also say what to include in a bug report (iOS version, app version, what happened, screenshot without personal info).
+Pattern: H1 "Support", an email card (`mtb.fullsquish@gmail.com`, "We reply within [[RESPONSE_TIME]]"), then the full FAQ (extend the 5 from the landing page with: how to export JSON; how to reset all data; how to add or remove your Wrench key; units; "my fork has no baseline"; "I lost my data"). Same `<details>` component. Also say what to include in a bug report (iOS version, app version, what happened, screenshot without personal info).
 
 ### 6.3 `/privacy/` and `/terms/`
 Long-form reading layout: single column `max-width: 70ch`, H1, "Last updated [[LAST_UPDATED]]" in mono, table-of-contents list of anchors at top, H2s at `--fs-h3`, body 17px, `--ink` on `--bg`. No hero. Header and footer as elsewhere. Top-of-page summary card ("The short version") above the legal text on `/privacy/`: 4 bullets matching the promise strip. The legal copy belongs to the legal workstream; both must describe the Wrench disclosure (own key, direct to Anthropic, keychain) accurately.
@@ -469,9 +479,9 @@ Also: these captures are iPhone portrait (1320x2868). Do not crop or mock them i
 **`/` `<head>`:**
 - `<title>`: `Full Squish: mountain bike suspension tuning, kept on your phone` (61 chars)
 - `<meta name="description">`: `Starting points for sag, air pressure and clicks on your fork and shock, plus a log of every tune and ride. Local-only iPhone app: no account, no tracking.` (155 chars)
-- `<link rel="canonical" href="[[SITE_URL]]/">`
+- `<link rel="canonical" href="https://nostrajames.github.io/full-squish-site/">` (each page its own full URL; canonicals, `og:url` and `og:image` are the only absolute URLs besides `404.html`)
 - `<meta name="robots" content="index,follow">` (omit on 404)
-- Open Graph: `og:type=website`, `og:site_name=Full Squish`, `og:title` (as title), `og:description` (as description), `og:url`, `og:image=[[SITE_URL]]/assets/img/og-image.png` (+ `og:image:width=1200`, `og:image:height=630`, `og:image:alt`).
+- Open Graph: `og:type=website`, `og:site_name=Full Squish`, `og:title` (as title), `og:description` (as description), `og:url`, `og:image=https://nostrajames.github.io/full-squish-site/assets/img/og-image.png` (+ `og:image:width=1200`, `og:image:height=630`, `og:image:alt`).
 - Twitter/X: `twitter:card=summary_large_image`, same title/description/image. No `twitter:site` handle until one exists.
 - Apple: `<meta name="apple-itunes-app" content="app-id=6773829015">` adds a Smart App Banner in iOS Safari. **Only add once the app is on the App Store**; before then it links to a non-live listing. (Does not set cookies or track.)
 - `theme-color` #F5EFE2; `color-scheme: light` only (there is no dark design; do not add `prefers-color-scheme` styles now).
@@ -502,12 +512,12 @@ Not produced. The brief plus tokens are enough for a static page of this size, a
 1. **Pricing:** free, paid, or free beta? Changes the FAQ ("Is it free?"), JSON-LD offers, and TestFlight copy.
 2. **TestFlight mode:** public link or invite-only? Decides the default `data-state` and whether the owner receives emails (invite requests).
 3. **Minimum iOS version** `[[MIN_IOS]]` and the real TestFlight URL `[[TESTFLIGHT_URL]]`.
-4. **Domain:** custom domain (recommended; needed for clean canonical URLs, root-relative links and Apple's App Store privacy/support URLs) or `username.github.io/repo` (breaks root-relative links; builder must use a base path).
+4. ~~Domain~~ **Decided:** no custom domain; project site URL above, relative links. Apple's Privacy Policy URL and Support URL fields will be `https://nostrajames.github.io/full-squish-site/privacy/` and `.../support/`. Reconsider a custom domain only if you later want to move the site without breaking those URLs.
 5. **Offline claim:** is everything except Wrench usable offline? If yes, add "Works without a signal" to the hero chips.
 6. **First-run flow:** the onboarding steps in 4.3 come from the context plus the prototype (`sendit-onboarding.jsx`, which shows "Save your vibes"-era copy); please confirm the shipped order (name / weight / units first? sag target step?) so the copy matches the real app.
 7. **Factory-baseline source display:** does the app show the manual source for a baseline? If not, drop that sentence in feature card 2.
 8. **Recapture `02-vibes.png`** with "tune" wording and, if wanted, a Wrench screenshot, so the Screens strip and Wrench band can show them. Until then Wrench has no screenshot by design.
 9. **Brand names:** OK to show RockShox model names in screens and the footer disclaimer? (Nominative use; some owners prefer fictional models throughout.)
-10. **Support SLA** `[[RESPONSE_TIME]]` and whether `[[SUPPORT_EMAIL]]` should be a role address rather than a personal one (the repo is public: scrapers will harvest it).
+10. **Support SLA** `[[RESPONSE_TIME]]` (support email is decided: the dedicated public address above).
 11. **Android/web:** keep "may come later" line, or say nothing until there is a plan?
 12. **iCloud / device backup wording:** say nothing (current copy) or state how data is handled in iOS backups.
