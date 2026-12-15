@@ -21,3 +21,4 @@ GitHub Pages from the `main` branch via `.github/workflows/pages.yml`.
 
 ## Docs
 - `docs/REQUIREMENTS.md`: what Apple (and Google Play later) require on the website and in the listing.
+- `docs/legal/`: drafts of the privacy policy, terms, support FAQ and App Store Connect answers (drafting aids, not legal advice; lawyer review recommended).
