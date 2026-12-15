@@ -8,7 +8,7 @@ the minimum iOS version, and the current Anthropic console link.
 
 **Full Squish**: mountain bike suspension tuning. Last updated: 15 December 2026
 
-Need help? Email **mtb.fullsquish@gmail.com**. Include your iPhone model, iOS version, the app version (Settings, About) and what happened. Please do not send your API key.
+Need help? Email **mtb.fullsquish@gmail.com**. Include your iPhone model, iOS version, the app version (Settings > About & legal > About) and what happened. Please do not send your API key.
 
 ## Where is my data?
 
@@ -16,12 +16,12 @@ On your device only, in the app's local database. There is no account and no ser
 
 ## How do I export my data?
 
-Settings, then Export. The app creates a JSON file you can save to Files, AirDrop or share. Do this before deleting the app or changing phones, because I have no copy.
+Settings > Data > Export data. The app creates a JSON file you can save to Files, AirDrop or share. Do this before deleting the app or changing phones, because I have no copy.
 
 ## How do I delete my data?
 
-- **Everything in the app:** Settings, then Reset all data. This cannot be undone.
-- **Just your Wrench key:** Settings, then Wrench, then remove key.
+- **Everything in the app:** Settings > Data > Reset all data (also removes your saved key and Wrench permission). This cannot be undone.
+- **Just your Wrench key:** Settings > Coach > Remove key (this also withdraws your Wrench permission).
 - **Everything including the app:** delete the app from your device. Backups you made stay in your own backup until you delete them.
 
 ## Can I move my data to a new phone?
@@ -46,7 +46,7 @@ They are starting points. Check pressure, spring and torque limits, inspect your
 
 ## What is Wrench and how do I set it up?
 
-Wrench is an optional AI coach. It needs **your own Anthropic API key**, which you create in your Anthropic account (use Anthropic's current documentation to find the console). Paste it into the Wrench settings. The key is stored in your device's secure keychain, and chats go from your phone directly to Anthropic. Anthropic bills your account for usage. I never see your key or your chats. The app asks your permission before the first message. Each message includes your question, the chat so far, your bike and fork/shock details, your active tune, and your 4 most recent rides (trail, location, mood, notes). It does not include your name, weight, units or email.
+Wrench is an optional AI coach. It needs **your own Anthropic API key**, which you create in your Anthropic account (use Anthropic's current documentation to find the console). Paste it in Settings > Coach > AI coach key. The key is stored in your device's secure keychain, and chats go from your phone directly to Anthropic. Anthropic bills your account for usage. I never see your key or your chats. After you save a key, the app shows what will be sent and asks your permission before the first message. Turn sending off any time in Settings > Wrench (AI coach). Each message includes your question, the chat so far, your bike and fork/shock details, your active tune, and your 4 most recent rides (trail, location, mood, notes). It also includes whether you use psi or bar. It does not include your name, weight, email or other tunes. You can switch the bike/tune and ride context off in Settings.
 
 ## Wrench says my key is invalid, or gives an error.
 
@@ -60,7 +60,7 @@ No. It is an AI and can be wrong. Treat it as a second opinion, not an authority
 
 - **I cannot join the beta.** The public link may have reached its tester limit or been switched off. Email me.
 - **The build disappeared or says it expired.** TestFlight builds expire after 90 days. Install the newer build from TestFlight.
-- **It will not install.** Make sure your iOS meets the minimum version shown in TestFlight, and that you have free space.
+- **It will not install.** Make sure your iOS is 15.1 or later (check the version shown in TestFlight), and that you have free space.
 - **How do I send feedback?** In TestFlight, tap the app, then Send Beta Feedback (it can include a screenshot), or email me.
 
 ## I found a mistake in a sourced value.

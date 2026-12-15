@@ -35,7 +35,7 @@ Description tip: you may refer to brands in plain text only where necessary and 
 
 | Question | Answer |
 |---|---|
-| Data type | User Content -> **Other User Content** (free-form chat). Wrench context contains no weight, name or health data (verified by the website lead against the code). Ride notes, trail and location text are free text and fall under Other User Content. Location text is typed by the rider, not device location. |
+| Data type | User Content -> **Other User Content** (free-form chat). Wrench context contains no weight, name or health data (verified by the website lead against the code). Tune names, ride notes, trail names and location text are free text and fall under Other User Content. The ride "location" is typed text, not device location, so I do not suggest a Location type. |
 | Purpose | **App Functionality** only |
 | Linked to the user's identity? | No (no account; I cannot link it to anyone) |
 | Used for tracking? | No |
@@ -93,11 +93,11 @@ Full Squish is a local-only mountain bike suspension tuning notebook. There are 
 
 Everything works without signing in. You can explore: add a bike, choose a fork or shock, save a tune, change units, try the coil spring flow (the app does not recommend a spring rate), export and reset.
 
-Optional feature: "Wrench", an AI coach. It is off until the user pastes their OWN Anthropic API key (stored in the iOS Keychain; never sent to us). Chats go directly from the device to Anthropic's API under the user's account; we run no server. The app shows a disclosure and asks for explicit permission before the first message is sent (Guideline 5.1.2(i)). [DO NOT SUBMIT until gate G1 in docs/APP-GATES.md is built; today there is only a disclosure line in the add-key screen.] Wrench is not needed for any other feature.
+Optional feature: "Wrench", an AI coach. It is off until the user pastes their OWN Anthropic API key (stored in the iOS Keychain; never sent to us). Chats go directly from the device to Anthropic's API under the user's account; we run no server. The app shows a disclosure and asks for explicit permission before the first message is sent (Guideline 5.1.2(i)). Wrench is not needed for any other feature.
 
 To test Wrench without your own key, use this temporary demo key (a dedicated, spend-limited key that will be revoked after review):
     [PASTE DEMO KEY HERE IN APP STORE CONNECT ONLY - never commit to git]
-Steps: Settings > Wrench > paste key > accept the permission prompt > open Wrench and ask, for example, "My fork feels harsh on small hits, what should I try?"
+Steps: Settings > Coach > AI coach key > Add > paste key > Save (the permission screen opens; tap "Allow and continue") > open the Wrench orb and ask, for example, "My fork feels harsh on small hits, what should I try?"
 
 Safety: suspension advice is a starting point, not a substitute for the manufacturer's manual or a qualified mechanic. The app says so at first launch and next to recommendations. Factory baselines come from manufacturers' published manuals, shown with sources. The app is not affiliated with any brand named in it. We do not use brand logos.
 
@@ -113,6 +113,8 @@ Contact: mtb.fullsquish@gmail.com
 - Privacy page, support page and terms page are live at the URLs above.
 - In-app: link to privacy policy, Wrench consent screen, safety notice, licences screen, About with brand disclaimer.
 - Screenshots show no real personal data, no brand logos.
-- Gates G1 to G5 in `docs/APP-GATES.md` are done.
+- Gates G1 to G5: see `docs/APP-GATES-REVIEW.md` (G3/G4 partly met; fix the list there first). Site pages must be live because the app links to them.
+- Keep `PrivacyInfo.xcprivacy`, the App Store label and the policy on the same option (A or B).
+- Replace the screenshot headline "Skip the manual".
 - Info.plist export key is false (verified) and `PrivacyInfo.xcprivacy` exists (verified); check Xcode's privacy report on the archive.
 - ASC answers match this file; Option A/B for the label decided by the owner.
