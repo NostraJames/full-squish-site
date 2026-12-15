@@ -21,3 +21,4 @@ GitHub Pages from the `main` branch via `.github/workflows/pages.yml`.
 
 ## Docs
 - `docs/REQUIREMENTS.md`: what Apple (and Google Play later) require on the website and in the listing.
+- `docs/DESIGN.md`: landing page and onboarding design brief (tokens, components, copy, accessibility, SEO).
