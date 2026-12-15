@@ -66,7 +66,7 @@ Acceptance criteria:
 ## G5. Safety notice
 
 **Today:** none.
-**Why:** 1.4 ("If your app behaves in a way that risks physical harm, we may reject it"). 1.4.1 is about medical apps and does not directly apply, but the same logic does for advice that can affect brakes-free but safety-critical equipment. The terms (section 3) and FAQ promise this notice.
+**Why:** 1.4 ("If your app behaves in a way that risks physical harm, we may reject it"). 1.4.1 is about medical apps and does not directly apply, but the same logic does for advice that affects safety-critical equipment. The terms (section 3) and FAQ promise this notice.
 **Policy sentences that depend on it:** terms.md section 3; support-faq.md "Are the suggestions safe to use?"; app-store-answers.md review notes ("The app says so at first launch and next to recommendations").
 
 Acceptance criteria:
