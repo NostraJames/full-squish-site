@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nostrajames.github.io/full-squish-site/sitemap.xml
