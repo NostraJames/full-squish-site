@@ -77,7 +77,7 @@ Last updated: 15 December 2026</p>
 <ul>
 <li>Your bikes, tunes, rides and settings stay <strong>on your device</strong>. I do not receive them.</li>
 <li>No accounts. No analytics. No ads. No tracking. No cookies on this site.</li>
-<li>One optional feature, <strong>Wrench</strong>, sends your chat messages to <strong>Anthropic</strong> using <strong>your own API key</strong>. It is off until you add a key and agree. Section 4 explains exactly what is sent.</li>
+<li>One optional feature, <strong>Wrench</strong>, sends your chat messages to <strong>Anthropic</strong> using <strong>your own API key</strong>. It is off until you add a key and agree. By default it sends only what you type, the chat so far, and whether you use psi or bar; your bike, tune and ride details are sent only if you switch them on. Section 4 explains exactly what is sent.</li>
 <li>You can export your data, reset it, or delete your key at any time.</li>
 </ul>
 </section>
@@ -100,18 +100,26 @@ Last updated: 15 December 2026</p>
 <h2 id="4-wrench-optional-ai-coach-and-anthropic">4. Wrench (optional AI coach) and Anthropic</h2>
 <p>Wrench is an optional chat coach. It works only if <strong>you</strong> add <strong>your own Anthropic API key</strong>.</p>
 <p><strong>How it works.</strong> When you send a message, the app sends it <strong>directly from your device to Anthropic's API</strong>, using your key, under <strong>your own Anthropic account</strong>. The request does not pass through me. I never see your key or your chats. Anthropic bills usage to your account, and Anthropic's own terms and policies apply to you as their customer.</p>
-<p><strong>What is sent.</strong> Only when you use Wrench, and only after you allow it, each message includes:</p>
+<p><strong>What is sent.</strong> Only when you use Wrench, and only after you allow it. From the app build that includes the default-off change (app issue #150), the two sharing switches start <strong>off</strong>.</p>
+<p><em>By default (both switches off), each message includes only:</em></p>
 <ul>
 <li>your question and the chat so far;</li>
-<li>the <strong>bike</strong> (if &quot;Include my bike and tune&quot; is on): make, model, year and frame type (not the nickname you gave it);</li>
-<li>its <strong>fork and shock</strong>: make, model, travel or stroke, eye-to-eye length, offset, whether air or coil, and the part's adjustment limits (click ranges, maximum spacers or tokens);</li>
-<li>your <strong>active tune</strong>: its name and its settings (clicks, air pressure, spacers or tokens, or coil spring rate and preload);</li>
-<li>up to your <strong>4 most recent rides</strong> (if &quot;Include recent rides&quot; is on): trail name, location text, mood and the note you wrote;</li>
 <li>whether you show air pressure in psi or bar, because answers are written in that unit.</li>
 </ul>
-<p>It does <strong>not</strong> send your name, weight, email address, your other tunes, or your weight and distance units. Tune names, ride notes, trail names and location text are <strong>free text you wrote</strong>, so they may contain personal information (for example a place near your home). Please keep personal details out of them if you use Wrench. You can switch the bike and ride context off in Settings; Wrench then gets only your question and the chat.</p>
+<p><em>If you switch on &quot;Include my bike and tune&quot;, each message also includes:</em></p>
+<ul>
+<li>the <strong>bike</strong>: make, model, year and frame type (not the nickname you gave it);</li>
+<li>its <strong>fork and shock</strong>: make, model, travel or stroke, eye-to-eye length, offset, whether air or coil, and the part's adjustment limits (click ranges, maximum spacers or tokens);</li>
+<li>your <strong>active tune</strong>: its name and its settings (clicks, air pressure, spacers or tokens, or coil spring rate and preload).</li>
+</ul>
+<p><em>If you switch on &quot;Include recent rides&quot;, each message also includes:</em></p>
+<ul>
+<li>up to your <strong>4 most recent rides</strong>: trail name, location text, mood and the note you wrote.</li>
+</ul>
+<p>The two switches are independent. You choose them on the permission screen and can change them any time in Settings. Switching one on later does not send anything by itself; it applies from your next message.</p>
+<p>It never sends your name, weight, email address, your other tunes, your bike's nickname, or your weight and distance units. What you type, and any tune names, ride notes, trail names and location text you switch on, are <strong>free text you wrote</strong>, so they may contain personal information (for example a place near your home). Please keep personal details out of them if you use Wrench.</p>
 <p>The chat itself is not saved by the app: it is kept in memory and is gone when you close Wrench or the app.</p>
-<p><strong>Your permission.</strong> The app shows a screen listing the above and asks for your explicit permission before the first message is sent to Anthropic. Saving a key does not send anything. You can say &quot;Not now&quot;, and the rest of the app works without Wrench.</p>
+<p><strong>Your permission.</strong> The app shows a screen listing what is sent by default and what each switch adds, and asks for your explicit permission before the first message is sent to Anthropic. Saving a key does not send anything. You can say &quot;Not now&quot;, and the rest of the app works without Wrench.</p>
 <p><strong>What Anthropic does with it.</strong> This is Anthropic's practice, not mine, and it can change. At the time of writing (December 2026), Anthropic's published information says that for its API it deletes inputs and outputs from its backend within 30 days, with exceptions (for example content flagged for policy violations, and legal requirements), and its commercial terms say it does not train its models on customer content from its services. Read Anthropic's current documents for the details:</p>
 <ul>
 <li>Anthropic Privacy Policy: <a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a></li>
