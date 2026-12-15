@@ -1,6 +1,6 @@
 <!--
 DRAFT. Drafting aid, not legal advice.
-Developer checks before publishing: confirm the in-app menu names used below (Settings, Export, Reset, Wrench key),
+Developer checks before publishing (also see docs/APP-GATES.md): confirm the in-app menu names used below (Settings, Export, Reset, Wrench key),
 the minimum iOS version, and the current Anthropic console link.
 -->
 
@@ -46,7 +46,7 @@ They are starting points. Check pressure, spring and torque limits, inspect your
 
 ## What is Wrench and how do I set it up?
 
-Wrench is an optional AI coach. It needs **your own Anthropic API key**, which you create in your Anthropic account (use Anthropic's current documentation to find the console). Paste it into the Wrench settings. The key is stored in your device's secure keychain, and chats go from your phone directly to Anthropic. Anthropic bills your account for usage. I never see your key or your chats. The app asks your permission before the first message. You can change which context (bike, tune, rides, weight) it includes.
+Wrench is an optional AI coach. It needs **your own Anthropic API key**, which you create in your Anthropic account (use Anthropic's current documentation to find the console). Paste it into the Wrench settings. The key is stored in your device's secure keychain, and chats go from your phone directly to Anthropic. Anthropic bills your account for usage. I never see your key or your chats. The app asks your permission before the first message. Each message includes your question, the chat so far, your bike and fork/shock details, your active tune, and your 4 most recent rides (trail, location, mood, notes). It does not include your name, weight, units or email.
 
 ## Wrench says my key is invalid, or gives an error.
 
