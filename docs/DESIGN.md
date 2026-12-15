@@ -98,7 +98,7 @@ H2: **What's inside.** Sub: "Small app, honest about what it knows."
 Six cards (2 cols tablet, 3 cols desktop, 1 col mobile). Each: coloured top stripe (as the app's bike cards), icon-free (use the stripe + mono label), H3, 2-3 lines.
 
 1. **The Quiver** (sun) — "Keep every bike in one place, each with its fork, shock and saved tunes. Swap between tunes in a tap." (capture `quiver`)
-2. **Factory baselines, sourced** (teal) — "For about half the forks and shocks in our library we have the manufacturer's published baseline from their manual. We show you where it comes from." Hmm: *"we show you where it comes from"* is only allowed if the app shows the source. Owner to check; otherwise cut that sentence. Safe fallback: "taken from the manufacturer's published manual."
+2. **Factory baselines, sourced** (teal) — "For about half the forks and shocks in our library we have the manufacturer's published baseline from their manual. We show you where it comes from." (Owner to check: "We show you where it comes from" is only allowed if the app shows the source; otherwise cut that sentence.)
 3. **No baseline? We say so.** (muted/ink border) — "When there is no published baseline, the app starts you mid-range on every click adjuster and tells you it is a guess. Then you tune from there." (copy must read as a strength, not an apology)
 4. **Coil or air** (purple) — "Running a coil shock? You pick your spring rate, and the app does not tell you what to buy. Sag, clicks and notes work the same."
 5. **Your units** (forest) — "psi or bar. lb or kg. miles or km. Change it any time."
