@@ -1,5 +1,7 @@
 # App gates review: code vs policy and App Review
 
+> **Update (owner, app issue #150):** the two Wrench switches now default OFF from the build that includes #150. This review was written when they defaulted on. G1/G2 findings still hold; the default-on caveats ("defaults-off would be the more conservative choice") are resolved. I have not re-read the #150 code, so confirm the consent screen shows what each switch adds.
+
 Reviewed 2026-12-15 by the website/legal workstream. Read-only review of branch `feat/142-legal-gaps` (HEAD `adea855`, uncommitted edits in `app/settings.tsx` and one test were not part of what I read beyond the working tree state at review time) in `/home/nostromo17/Documents/Repos/fs-wt-legal`. Paths below are under `expo-stub/`. Not run on a device: this is a source read, so anything about runtime behaviour (the sheet opening, haptics, the first-launch overlay actually covering onboarding) is **not verified by running**. Not legal advice.
 
 Guideline text: https://developer.apple.com/app-store/review/guidelines/ (footer "Last Updated: October 16, 2026").

@@ -29,13 +29,14 @@ Description tip: you may refer to brands in plain text only where necessary and 
 **Recommended answer (Option A):**
 
 - "Do you or your third-party partners collect data from this app?" -> **No** ("No, we do not collect data from this app", per a summary of Apple's page; verify the exact wording on screen). Result: "Data Not Collected".
+- **Re-assessed for the default-off build (issue #150):** the answer stays **A**. Apple's test is whether data is transmitted off the device so that *you and/or your third-party partners* can access it; that depends on who can reach the data, not on how much is sent, so default-off does not change the definition question. It does make A easier to defend: by default only what the rider types, the chat so far and psi/bar leave the device, the rider must tap "Allow and continue", and bike/tune or ride data goes only if the rider flips a switch (5.1.1(iii) data minimization, 5.1.2(i) permission). If you prefer the cautious route, B is now simpler (see below). Owner decision; the recommendation changes only if App Review disagrees.
 - Reasoning: Apple defines "collect" as transmitting data off device so that "you and/or your third-party partners" can access it longer than needed in real time. I (the developer) cannot access any data. Wrench sends rider-chosen content directly to Anthropic with the rider's own key and account; Anthropic is not an SDK or partner whose code is embedded. This is my interpretation: Apple does not address this case. See `REQUIREMENTS.md`.
 
 **Fallback (Option B), if App Review asks or the owner prefers caution:**
 
 | Question | Answer |
 |---|---|
-| Data type | User Content -> **Other User Content** (free-form chat). Wrench context contains no weight, name or health data (verified by the website lead against the code). Tune names, ride notes, trail names and location text are free text and fall under Other User Content. The ride "location" is typed text, not device location, so I do not suggest a Location type. |
+| Data type | User Content -> **Other User Content** (the free-form chat). That alone covers the default. Bike/tune and ride text only go if the rider switches them on, and are also free text under Other User Content. Wrench context contains no weight, name or health data (verified by the website lead against the code). The psi/bar setting is not a data type Apple lists, so it needs no entry. The ride "location" is typed text, not device location, so I do not suggest a Location type. |
 | Purpose | **App Functionality** only |
 | Linked to the user's identity? | No (no account; I cannot link it to anyone) |
 | Used for tracking? | No |
@@ -81,7 +82,7 @@ Expected rating: **4+**. Caveats: (1) Apple has no AI-chatbot item in what I rea
 
 | Field | Answer |
 |---|---|
-| Beta App Description (required) | "Full Squish is a local-only mountain bike suspension tuning notebook. All data stays on your phone. Please test creating a bike, saving a tune, changing units, exporting and resetting data. Wrench (AI coach) is optional and needs your own Anthropic API key." |
+| Beta App Description (required; mention default-off sharing if testers are on the #150 build) | "Full Squish is a local-only mountain bike suspension tuning notebook. All data stays on your phone. Please test creating a bike, saving a tune, changing units, exporting and resetting data. Wrench (AI coach) is optional and needs your own Anthropic API key." |
 | Feedback Email (required) | mtb.fullsquish@gmail.com |
 | Public link | Enable only when ready. Set a tester limit. Disable the link when the limit is reached. |
 | Builds | Expire after 90 days. Plan a fresh build before then. |
@@ -93,11 +94,11 @@ Full Squish is a local-only mountain bike suspension tuning notebook. There are 
 
 Everything works without signing in. You can explore: add a bike, choose a fork or shock, save a tune, change units, try the coil spring flow (the app does not recommend a spring rate), export and reset.
 
-Optional feature: "Wrench", an AI coach. It is off until the user pastes their OWN Anthropic API key (stored in the iOS Keychain; never sent to us). Chats go directly from the device to Anthropic's API under the user's account; we run no server. The app shows a disclosure and asks for explicit permission before the first message is sent (Guideline 5.1.2(i)). Wrench is not needed for any other feature.
+Optional feature: "Wrench", an AI coach. It is off until the user pastes their OWN Anthropic API key (stored in the iOS Keychain; never sent to us). Chats go directly from the device to Anthropic's API under the user's account; we run no server. The app shows a permission screen and asks for explicit permission before the first message is sent (Guideline 5.1.2(i)). In the build that includes #150, the two sharing switches ("Include my bike and tune", "Include recent rides") are OFF by default: unless the user switches them on, a message contains only the user's question, the chat so far and the pressure unit (psi or bar). Switching them on adds bike, fork/shock and active tune, or up to 4 recent rides (trail, location text, mood, notes). Wrench is not needed for any other feature.
 
 To test Wrench without your own key, use this temporary demo key (a dedicated, spend-limited key that will be revoked after review):
     [PASTE DEMO KEY HERE IN APP STORE CONNECT ONLY - never commit to git]
-Steps: Settings > Coach > AI coach key > Add > paste key > Save (the permission screen opens; tap "Allow and continue") > open the Wrench orb and ask, for example, "My fork feels harsh on small hits, what should I try?"
+Steps: Settings > Coach > AI coach key > Add > paste key > Save (the permission screen opens; the two switches are off, tap "Allow and continue"; optionally switch them on to see bike and ride context used) > open the Wrench orb and ask, for example, "My fork feels harsh on small hits, what should I try?"
 
 Safety: suspension advice is a starting point, not a substitute for the manufacturer's manual or a qualified mechanic. The app says so at first launch and next to recommendations. Factory baselines come from manufacturers' published manuals, shown with sources. The app is not affiliated with any brand named in it. We do not use brand logos.
 

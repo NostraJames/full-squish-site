@@ -27,13 +27,13 @@ Acceptance criteria:
 - [ ] If the set of data sent changes in a later version, the prompt is shown again before sending.
 - [ ] Nothing is sent to Anthropic before consent, including a "test key" call (if a key check is needed, make it send no user content).
 
-## G2. Option to turn off context (recommended)
+## G2. Option to turn off context (recommended). Update: implemented; defaults OFF from #150
 
 **Today:** no setting; context is always included.
 **Why:** 5.1.1(iii): "Apps should only request access to data relevant to the core functionality of the app and should only collect and use data that is required to accomplish the relevant task." Not strictly required by Apple, but it makes G1 meaningful and is the policy's "control" story. The policy was reworded so it does **not** promise this setting; remove this gate only if the owner decides to accept that.
 
 Acceptance criteria:
-- [ ] A Wrench setting to send questions only (no bike, tune or ride context), default on or off by owner decision.
+- [ ] A Wrench setting to send questions only (no bike, tune or ride context), default is now OFF (owner decision, app issue #150, from the build that includes it).
 - [ ] Optional: separate switch for recent rides, since they hold free text.
 - [ ] The G1 prompt states the current choice, and the chat screen shows what will be included.
 - [ ] If implemented, update privacy.md section 4 and the FAQ to mention it.
