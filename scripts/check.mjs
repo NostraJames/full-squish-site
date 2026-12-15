@@ -10,6 +10,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const siteDir = join(root, "site");
 const SITE_URL = (process.env.SITE_URL || "https://nostrajames.github.io/full-squish-site").replace(/\/$/, "");
 
+// Owner-supplied values still pending; anything else in [[double brackets]] fails the check.
+const EXPECTED_PLACEHOLDERS = ["[[TESTFLIGHT_URL]]", "[[RESPONSE_TIME]]"];
 const errors = [];
 const notes = [];
 const fail = (file, msg) => errors.push(`${relative(root, file)}: ${msg}`);
@@ -49,7 +51,7 @@ function resolveInternal(fromFile, url) {
   let [pathPart, hash] = url.split("#");
   pathPart = pathPart.split("?")[0];
   let target;
-  if (pathPart === "") target = fromFile;
+  if (pathPart === "") target = baseHref ? join(siteDir, "index.html") : fromFile; // with <base>, "#x" points at the site root
   else if (baseHref && !pathPart.startsWith("/")) target = resolve(siteDir, pathPart); // <base href> = site root
   else target = resolve(dirname(fromFile), pathPart);
   if (!target.startsWith(siteDir)) return { missing: true, target };
@@ -75,8 +77,13 @@ for (const f of htmlFiles) {
   if (!/<main\b/i.test(html)) fail(f, "missing <main> landmark");
   if ((html.match(/<h1\b/gi) || []).length !== 1) fail(f, "expected exactly one <h1>");
   if (!/rel=["']canonical["']/i.test(html)) fail(f, "missing canonical link");
-  if (!/name=["']apple-itunes-app["']/i.test(html)) fail(f, "missing apple-itunes-app meta");
-  if (/<script\b/i.test(html)) notes.push(`${relative(root, f)}: contains <script> (allowed only as progressive enhancement, no external src)`);
+  // apple-itunes-app (Smart App Banner) is intentionally absent until the app is live on the App Store.
+  for (const m of html.matchAll(/<script\b([^>]*)>/gi)) {
+    const a = attrs(m[1]);
+    if (a.type !== "application/ld+json") fail(f, "executable <script> found (site ships no JS)");
+  }
+  if (/\sstyle=["'][^"']*url\(/i.test(html)) fail(f, "inline style with url()");
+  for (const m of html.matchAll(/\sonclick|\sonload|\sonerror/gi)) fail(f, "inline event handler " + m[0].trim());
 
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
     if (!("alt" in attrs(m[0]))) fail(f, `<img> missing alt: ${m[0].slice(0, 80)}`);
@@ -106,13 +113,20 @@ for (const f of htmlFiles) {
   refs.push(...loaders);
   for (const u of new Set(refs)) {
     if (isSkippable(u) && !u.startsWith("#")) continue;
+    if (u === "[[TESTFLIGHT_URL]]") continue; // expected placeholder, reported below
     if (/^\/(?!\/)/.test(u.trim())) { fail(f, `root-absolute link breaks under the project path: ${u}`); continue; }
     if (isExternal(u)) continue; // plain <a> to another site is navigation, not a load
     const r = resolveInternal(f, u);
     if (r.missing) { fail(f, `broken internal link: ${u}`); continue; }
     if (r.hash && r.target.endsWith(".html") && !idsOf(r.target).has(r.hash)) fail(f, `missing anchor #${r.hash} in ${relative(siteDir, r.target)}`);
   }
-  if (/\[\[[A-Z_]+\]\]/.test(html)) notes.push(`${relative(root, f)}: unfilled placeholders: ${[...new Set(html.match(/\[\[[A-Z_]+\]\]/g))].join(", ")}`);
+  const phs = [...new Set(html.match(/\[\[[^\]]*\]\]/g) || [])];
+  for (const ph of phs) {
+    if (EXPECTED_PLACEHOLDERS.includes(ph)) notes.push(`${relative(root, f)}: expected placeholder ${ph}`);
+    else fail(f, `unexpected placeholder ${ph}`);
+  }
+  if (/\[Confirm/i.test(html)) fail(f, "draft '[Confirm ...]' note leaked into the page");
+  if (/<!--\s*(DRAFT|DEV-PLACEHOLDER)/i.test(readFileSync(f, "utf8"))) fail(f, "draft/dev comment in published HTML");
 }
 
 for (const f of cssFiles) {
