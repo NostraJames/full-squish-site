@@ -1,5 +1,7 @@
 # Full Squish website
 
+![The Full Squish website, with screenshots of the app](docs/screenshot.jpg)
+
 Marketing, support and legal pages for the Full Squish iOS app (mountain bike suspension tuning).
 Static site, no trackers, no cookies, no analytics: the site follows the same promise as the app.
 
